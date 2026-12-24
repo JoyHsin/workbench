@@ -1,0 +1,4 @@
+interface:
+  display_name: "自己做工作台"
+  short_description: "从零开始用 AI 做自己的工作台，点选功能和样式，边试边改，学会备份和升级"
+  default_prompt: "用 $workbench-diy 带我从零做自己的工作台，先让我选功能和样式。"

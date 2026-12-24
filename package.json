@@ -1,0 +1,7 @@
+{
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "lucide": "^1.96.0",
+    "playwright-core": "^1.66.1"
+  }
+}

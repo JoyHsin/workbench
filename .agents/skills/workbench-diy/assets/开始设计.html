@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自己做工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f7f6f0;color:#193932;font:15px/1.6 system-ui;max-width:1090px;padding:4vw 20px}small,b{letter-spacing:1px;color:#377363}h1{font-size:clamp(26px,4vw,38px);margin:6px 0 22px}nav,footer,.row{display:flex;gap:8px;flex-wrap:wrap}nav button{flex:1;padding:12px 0}button,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #d9e1dc;border-radius:11px;padding:11px 16px}button,label{cursor:pointer}button:hover,label:hover{border-color:#558979}.on,.primary{background:#18594c;color:white}main{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;margin-top:18px}article,aside{background:white;padding:26px;border-radius:20px}aside{align-self:start;background:#e7ede5;position:sticky;top:20px}h2{font-size:21px;margin:0 0 12px}h3{font-size:15px;margin:20px 0 8px}label{border:1px solid #dce3df;border-radius:11px;padding:12px;flex:1 1 42%;display:flex;align-items:center;gap:8px}label:has(:checked){background:#edf7f1;border-color:#33836a}input{accent-color:#19654e}input[type=text],textarea{width:100%}textarea{height:90px;resize:vertical}footer{justify-content:space-between;margin-top:24px}p{color:#576d64;font-size:14px}#demo{margin:16px 0;padding:18px;border-radius:16px;box-shadow:0 10px 24px #163b3110;overflow-wrap:anywhere}#demo h2{margin:14px 0}#demo div{padding:12px;margin:7px 0;background:var(--tile);border-radius:9px;border-left:4px solid var(--ink)}i{width:21px;height:21px;border-radius:50%}#out{height:320px;font-size:14px} [hidden]{display:none!important}@media(max-width:760px){main{display:block}aside{margin-top:16px}article,aside{padding:17px}nav button{font-size:13px}label{padding:9px;font-size:14px}body{padding:20px 12px}}
+</style>
+<header><small>DESK STUDIO　 /　 自己做工作台</small><h1>动手做我的工作台</h1></header>
+<nav></nav><main><article><form onsubmit="return false"></form><footer><button id="back">上一步</button><button class="primary" id="next">下一步 →</button></footer></article>
+<aside><b>首页示意 · 随选择更新</b><section id="demo"></section><strong id="summary"></strong><p id="hint"></p><p>全程离线，关闭页面后不保留填写内容。请用虚构例子，避免填写学生姓名、电话等个人信息。</p></aside></main>
+<script>
+const $=s=>document.querySelector(s),form=$('form'),tabs=['使用场景','功能规则','视觉风格','设备数据','生成指令']
+const roles=['教师','教练','工作室','其他职业'],mods=[
+['今日课程','每周课表','学生档案','消课与撤销','请假调课','续费提醒','收款统计','课堂笔记'],
+['今日预约','训练计划','会员档案','扣次与撤销','请假调课','到期提醒','收款统计','体测记录'],
+['预约日历','客户档案','订单进度','订金尾款','库存管理','收支报表','跟进提醒','作品记录'],
+['今日待办','日历','联系人','项目进度','收支管理','统计报表','提醒','资料库']]
+const colors=[['薄荷简约','#f6fffa','#dcf3e8','#166451'],['奶油手账','#fff9ee','#ffe8cd','#92471d'],['雾蓝商务','#f3f7ff','#dce8fc','#244989'],['深夜紫','#211e33','#37314f','#e0caff']]
+let step=0
+function group(title,key,list,multi=false,selected=[]){return '<h3>'+title+'</h3><div class="row">'+list.map((v,i)=>'<label><input type="'+(multi?'checkbox':'radio')+'" name="'+key+'" value="'+v+'" '+(selected.includes(i)?'checked':'')+'>'+(key==='风格'?'<i style="background:'+colors[i][3]+'"></i>':'')+v+'</label>').join('')+'</div>'}
+function field(title,key,ph,long=false){return '<h3><label style="display:inline;border:0;padding:0" for="'+key+'">'+title+'</label></h3>'+(long?'<textarea':'<input type=text')+' id="'+key+'" name="'+key+'" placeholder="'+ph+'">'+(long?'</textarea>':'')}
+form.innerHTML='<section><h2>先说说，你想怎么用？</h2>'+group('想怎么学？','学习节奏',['先做出可用版','每步等我试'],false,[1])+'<div id="ai">'+field('用什么 AI？有过编程经验吗？','学习情况','例如 Codex，第一次做')+'</div>'+group('哪种工作最接近你？','职业',roles,false,[0])+field('每天打开它，最想先做什么？','使用场景','例如我是钢琴老师，想一打开就看到今天谁来上课',true)+'</section><section><h2>第一版需要什么？</h2><div id="modules"></div>'+field('其他必做功能','自定义功能','例如一键生成本周反馈')+field('举一个例子，说明怎么算、怎么改','业务规则','',true)+field('哪些暂缓或不要？','范围边界','例如暂时不做线上收款')+'</section><section><h2>挑一个喜欢的样子</h2>'+field('工作台叫什么？','名称','例如 小禾音乐教室')+group('配色风格','风格',colors.map(c=>c[0]),false,[0])+group('首页怎么排？','布局',['清晰列表','双列卡片'],false,[0])+field('其他视觉偏好','视觉补充','例如大字号、少装饰。参考图可另附',true)+'</section><section><h2>在哪里用？</h2>'+group('运行方式 · 可多选','格式',['Windows EXE','Mac APP','离线网页','请帮我选'],true)+field('设备信息','设备','例如 Windows 11，不能用浏览器')+group('数据怎么用？','数据',['单机离线','手动备份换机','多端自动同步','多人协作'])+field('现有资料和其他要求','补充','例如旧 Excel 需要导入，或需要不同员工权限',true)+'</section><section><h2>把这段指令交给 AI</h2><p>有修改可点上方标签返回。复制后粘贴到当前 Codex 对话，或把下载的文本拖入对话。</p><textarea readonly id="out" aria-label="制作指令"></textarea><div class="row"><button type="button" id="copy" class="primary">复制制作指令</button><button type="button" id="save">下载文本</button></div><p role="status" id="status"></p></section>'
+const val=k=>new FormData(form).getAll(k).join('、').trim()
+const cache={},details={}
+function role(){
+let i=roles.indexOf(val('职业'))
+for(let k of ['使用场景','自定义功能','业务规则','范围边界'])$('#'+k).value=details[i]?.[k]||''
+$('#使用场景').placeholder=['例如我是钢琴老师，想一打开就看到今天谁来上课','例如查看今天预约的会员','例如查看今天还有哪些订单没完成','例如每天先核对待办事项'][i]
+$('#modules').innerHTML=group('必做功能 · 可多选，预选项可取消','功能',mods[i],true,cache[i]||[0,1,2,3])
+$('#业务规则').placeholder=['一对一还是小班？90 分钟扣几节？请假怎么算？剩几节提醒？','私教或团课？迟到、取消、扣次怎么算？','预约后收多少订金？取消时如何退款？','从新建到完成分几步？误操作怎么办？'][i]
+}
+function update(){
+let guided=val('学习节奏')==='每步等我试'
+$('#ai').hidden=!guided
+$('#学习情况').disabled=!guided
+let i=roles.indexOf(val('职业')),items=new FormData(form).getAll('功能')
+details[i]=Object.fromEntries(['使用场景','自定义功能','业务规则','范围边界'].map(k=>[k,$('#'+k).value]))
+cache[i]=items.map(x=>mods[i].indexOf(x))
+let [,bg,tile,ink]=colors.find(x=>x[0]===val('风格')),demo=$('#demo')
+demo.style.cssText='background:'+bg+';color:'+ink+';--tile:'+tile+';--ink:'+ink
+demo.innerHTML='<small style="color:inherit">MON　 /　 星期一</small><h2></h2><section></section>'
+$('#demo h2').textContent=val('名称')||val('职业')+'工作台'
+let grid=$('#demo section')
+if(val('布局')==='双列卡片')grid.style.cssText='display:grid;grid-template-columns:1fr 1fr;column-gap:8px'
+if(val('自定义功能'))items.push(val('自定义功能'))
+for(let x of items.slice(0,4)){let d=document.createElement('div');d.textContent=x;grid.append(d)}
+$('#summary').textContent=(val('学习节奏')||'待选节奏')+' · '+(val('格式')||'待选设备')
+let notes=[]
+if(/同步|协作/.test(val('数据')))notes.push('需另行确认账号、联网和部署费用。')
+if(val('格式').includes('网页'))notes.push('网页依赖浏览器，请定期导出备份。')
+if(!items.length)notes.push('请补充至少一项核心功能。')
+if(val('格式').includes('、请帮我选'))notes.push('备选格式需进一步确认。')
+$('#hint').textContent=notes.join(' ')||'示意展示前四项功能，所有选择都会写入制作指令。'
+let keys=['学习节奏',...(guided?['学习情况']:[]),'职业','使用场景','功能','自定义功能','业务规则','范围边界','名称','风格','布局','视觉补充','格式','设备','数据','补充']
+$('#out').value=['请使用 $workbench-diy（若未安装，请读取项目内的 workbench-diy/SKILL.md） 带我做自己的工作台。请沿用以下选择，仅追问影响制作的缺项。' + '\n' + (guided?'每个关键步骤完成后等我试用，再继续。':'请先做出可运行的版本并测试，然后教我怎么修改。') + '\n我的工作台计划 v1',...keys.map(k=>k+' ｜ '+(val(k)||(['范围边界','自定义功能','视觉补充','补充'].includes(k)?'未填写':'待确认'))),...notes].join('\n')
+$('#status').textContent=''
+}
+function show(n){step=n;[...form.children].forEach((s,i)=>s.hidden=i!==n);[...$('nav').children].forEach((b,i)=>{b.className=i===n?'on':'';b.setAttribute('aria-pressed',i===n)});$('#back').hidden=n===0;$('#next').hidden=n===4;$('#next').textContent=n===3?'核对需求 →':'下一步 →';update();window.scrollTo(0,0)}
+tabs.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>show(i);$('nav').append(b)})
+form.oninput=e=>{if(e.target.name==='职业')role();update()}
+$('#next').onclick=()=>show(step+1);$('#back').onclick=()=>show(step-1)
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#out').value);$('#status').textContent='已复制，请粘贴回聊天。'}catch{$('#out').select();$('#status').textContent='已选中，请手动复制。'}}
+$('#save').onclick=()=>{let a=document.createElement('a');a.download='我的工作台计划.txt';a.href=URL.createObjectURL(new Blob(['\ufeff',$('#out').value],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+role();show(0)
+</script></html>

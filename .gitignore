@@ -1,0 +1,8 @@
+.DS_Store
+/node_modules/
+/windows/cache/
+/windows/launcher/runtime.zip
+/windows/launcher/rsrc_windows_amd64.syso
+/*.app/
+/*.exe
+/*.zip
