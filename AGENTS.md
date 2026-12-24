@@ -4,6 +4,8 @@
 
 Workbench 用于制作不同场景的工作台，教师工作台是第一个示例。各场景在 `examples/` 下用独立目录组织，按各自的术语、数据和操作流程设计。使用、构建和打包说明见 `README.md`。
 
+新增场景时，先将 `examples/template/` 复制到 `examples/<场景名>/`，在副本中修改 `index.html`，用浏览器直接打开副本验证。
+
 ## 教师工作台
 
 - 教师工作台位于 `examples/teacher-desk/`。该目录下的 `src/main.js` 和 `src/style.css` 分别是网页逻辑和样式，`src/main.swift` 是 macOS 宿主，`windows/app/` 和 `windows/launcher/` 分别是 Windows 宿主和启动器。

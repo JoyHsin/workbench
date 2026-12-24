@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>空白工作台</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f6f4;
+      color: #203831;
+      font: 16px/1.6 system-ui, sans-serif;
+    }
+    main {
+      width: min(960px, 92%);
+      margin: clamp(32px, 8vh, 96px) auto;
+    }
+    h1 {
+      margin: 0 0 28px;
+      font-size: clamp(28px, 5vw, 40px);
+    }
+    section {
+      background: white;
+      border: 1px solid #dce3de;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 16px 24px;
+      border-bottom: 1px solid #e5ebe7;
+    }
+    label { font-weight: 600; }
+    #status { color: #506960; font-size: 14px; }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 45vh;
+      padding: 20px 24px;
+      border: 0;
+      resize: vertical;
+      font: inherit;
+      color: inherit;
+    }
+    textarea:focus-visible { outline: 2px solid #28765d; outline-offset: -2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1></h1>
+    <!-- 在这里添加新场景的功能区。下方的便签可替换。 -->
+    <section>
+      <header>
+        <label for="note">便签</label>
+        <span id="status" role="status"></span>
+      </header>
+      <textarea id="note" placeholder="写下想记的事…"></textarea>
+    </section>
+  </main>
+  <script>
+    document.querySelector('h1').textContent = document.title
+
+    // 便签按页面路径保存，复制目录后各场景独立使用。
+    const storageKey = 'workbench:note:' + location.pathname
+    const note = document.querySelector('#note')
+    const saveStatus = document.querySelector('#status')
+    try {
+      note.value = localStorage.getItem(storageKey) ?? ''
+      saveStatus.textContent = '自动保存到此浏览器'
+      note.addEventListener('input', () => {
+        try {
+          localStorage.setItem(storageKey, note.value)
+          saveStatus.textContent = '已保存到此浏览器'
+        } catch {
+          saveStatus.textContent = '保存失败，请复制内容另存'
+        }
+      })
+    } catch {
+      saveStatus.textContent = '浏览器存储不可用，内容仅在本次打开时保留'
+    }
+  </script>
+</body>
+</html>

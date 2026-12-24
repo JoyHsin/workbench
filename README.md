@@ -4,6 +4,14 @@ Workbench 是一个用来制作不同场景工作台的项目。你可以按实�
 
 各场景的示例放在 `examples/` 下。[教师工作台](examples/teacher-desk/) 是第一个示例，支持排课、学生档案、课时扣减、续费记录和数据备份。首次打开会显示示例数据，可以先试用流程，再切换到正式数据。
 
+## 从空白模板创建新场景
+
+双击 [空白工作台](examples/template/index.html) 的本地文件即可离线试用，无需安装依赖或启动服务。模板带有一个可替换的空白便签，内容按页面路径保存在当前浏览器中。
+
+1. 复制整个 `examples/template/` 到新目录，例如 `examples/studio-desk/`。在仓库根目录也可以执行 `cp -R examples/template examples/studio-desk`。
+2. 编辑副本的 `index.html`，把 `<title>空白工作台</title>` 改成自己的名称，页面标题会同步更新。
+3. 在 `<main>` 里添加功能区，或替换便签的 `<section>` 和对应脚本。双击副本的 `index.html` 运行，修改后刷新页面即可。
+
 ## 运行教师工作台
 
 克隆仓库或下载源码后，用浏览器打开 `examples/teacher-desk/教师工作台.html`。网页可以离线运行，无需安装依赖或启动服务器。网页数据保存在当前浏览器中，可在「数据备份」里导出和导入。
