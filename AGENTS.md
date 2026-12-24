@@ -2,18 +2,19 @@
 
 ## 项目范围
 
-Workbench 用于制作不同场景的工作台，教师工作台是第一个示例。新增场景时，按该场景的术语、数据和操作流程设计。使用、构建和打包说明见 `README.md`。
+Workbench 用于制作不同场景的工作台，教师工作台是第一个示例。各场景在 `examples/` 下用独立目录组织，按各自的术语、数据和操作流程设计。使用、构建和打包说明见 `README.md`。
 
 ## 教师工作台
 
-- 网页界面和业务逻辑在 `src/main.js`，样式在 `src/style.css`。macOS 宿主在 `src/main.swift`，Windows 宿主和启动器分别在 `windows/app/` 和 `windows/launcher/`。
-- 修改网页源码后，执行 `node build.mjs` 更新根目录的 `教师工作台.html`，再执行 `cp 教师工作台.html windows/app/desk.html` 同步 Windows 版所用的页面。
+- 教师工作台位于 `examples/teacher-desk/`。该目录下的 `src/main.js` 和 `src/style.css` 分别是网页逻辑和样式，`src/main.swift` 是 macOS 宿主，`windows/app/` 和 `windows/launcher/` 分别是 Windows 宿主和启动器。
+- 修改网页源码后，从仓库根目录执行 `node examples/teacher-desk/build.mjs`，同步更新示例目录中的 `教师工作台.html` 和 `windows/app/desk.html`。
 - 修改数据结构或持久化逻辑时，检查已有本地数据能否继续读取，以及旧备份能否导入。
 
 ## 验证
 
-- 使用 `npm ci` 安装依赖。有 Google Chrome 时，执行 `node test.mjs` 验证网页主要操作。
-- 修改桌面宿主或打包流程时，按 README 准备对应依赖，执行 `bash build.sh` 或 `bash windows/build.sh`。Electron 持久化测试可用 `node windows/test.mjs`，需要项目缓存中的 macOS Electron。
+- 在仓库根目录使用 `npm ci` 安装依赖。有 Google Chrome 时，执行 `node examples/teacher-desk/test.mjs` 验证网页主要操作。
+- 修改桌面宿主或打包流程时，按 README 准备对应依赖，再运行示例目录下的 `build.sh` 或 `windows/build.sh`。Electron 持久化测试可用 `node examples/teacher-desk/windows/test.mjs`，需要将 macOS Electron 放在示例目录的 `windows/cache/mac/` 下，已有的根目录缓存也可继续使用。
+- 保留根目录的构建和测试入口，教师场景的实现放在示例目录。
 - 试用和验证使用虚构数据。提交前检查差异，排除真实业务数据、依赖缓存和生成的安装包。
 
 ## 定制流程

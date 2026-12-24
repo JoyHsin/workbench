@@ -3,6 +3,12 @@
 /windows/cache/
 /windows/launcher/runtime.zip
 /windows/launcher/rsrc_windows_amd64.syso
+/examples/teacher-desk/windows/cache/
+/examples/teacher-desk/windows/launcher/runtime.zip
+/examples/teacher-desk/windows/launcher/rsrc_windows_amd64.syso
+/examples/teacher-desk/*.app/
+/examples/teacher-desk/*.exe
+/教师工作台.html
 /*.app/
 /*.exe
 /*.zip
